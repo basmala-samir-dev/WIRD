@@ -1,0 +1,1820 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap');
+
+/* =====================================
+   الألوان الأساسية وهوية وِرد
+===================================== */
+
+:root {
+  --green: #183D32;
+  --green-light: #82917B;
+  --cream: #F4F0E5;
+  --gold: #C3A66B;
+  --white: #FFFFFF;
+  --text: #26342F;
+  --muted: #7D877F;
+  --card: #FFFFFF;
+  --page: #F4F0E5;
+  --border: rgba(24, 61, 50, 0.10);
+  --shadow: 0 12px 35px rgba(24, 61, 50, 0.08);
+  --radius: 21px;
+  --transition: 0.25s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Cairo', Tahoma, Arial, sans-serif;
+  background: var(--page);
+  color: var(--text);
+  min-height: 100vh;
+  padding-bottom: 110px;
+  overflow-x: hidden;
+  transition: background 0.3s, color 0.3s;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+img {
+  max-width: 100%;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.page-glow {
+  position: fixed;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: rgba(195, 166, 107, 0.10);
+  filter: blur(90px);
+  top: -150px;
+  left: -120px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* =====================================
+   الشريط العلوي
+===================================== */
+
+.topbar {
+  width: min(1120px, 92%);
+  margin: auto;
+  padding: 22px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--green);
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  background: var(--green);
+  color: var(--cream);
+  border-radius: 15px;
+  font-size: 25px;
+}
+
+.brand strong {
+  display: block;
+  font-size: 21px;
+  line-height: 1.4;
+}
+
+.brand small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--gold);
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.icon-button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--green);
+  transition: var(--transition);
+}
+
+.icon-button:hover {
+  transform: translateY(-3px);
+  background: var(--green);
+  color: white;
+}
+
+#installButton[hidden] {
+  display: none;
+}
+
+/* =====================================
+   المحتوى العام
+===================================== */
+
+.container {
+  width: min(1120px, 92%);
+  margin: auto;
+}
+
+.home-content {
+  animation: fadeUp 0.5s ease both;
+}
+
+.welcome-section {
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 35px 0;
+  animation: fadeUp 0.8s ease both;
+}
+
+.welcome-text {
+  max-width: 620px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: bold;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.welcome-text h1 {
+  color: var(--green);
+  font-size: clamp(34px, 5vw, 55px);
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.welcome-text h1 span {
+  color: var(--gold);
+}
+
+.welcome-text p {
+  color: var(--muted);
+  line-height: 2;
+  max-width: 480px;
+}
+
+.welcome-decoration {
+  width: 190px;
+  height: 190px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(195, 166, 107, 0.5);
+  display: grid;
+  place-items: center;
+  animation: float 5s ease-in-out infinite;
+}
+
+.decoration-circle {
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--green);
+  color: var(--gold);
+  font-size: 75px;
+  box-shadow: 0 15px 40px rgba(24, 61, 50, 0.2);
+}
+
+/* =====================================
+   بطاقة الورد اليومي
+===================================== */
+
+.daily-card {
+  position: relative;
+  overflow: hidden;
+  padding: 30px;
+  color: white;
+  background: linear-gradient(125deg, #183D32, #294E40);
+  border-radius: 25px;
+  box-shadow: var(--shadow);
+  animation: fadeUp 0.8s 0.1s both;
+}
+
+.daily-card::after {
+  content: "۞";
+  position: absolute;
+  left: 25px;
+  top: -45px;
+  color: rgba(255,255,255,0.06);
+  font-size: 180px;
+  pointer-events: none;
+}
+
+.daily-card-heading,
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.daily-card-heading {
+  color: var(--gold);
+  font-size: 13px;
+}
+
+.daily-date {
+  color: rgba(255,255,255,0.7);
+}
+
+.daily-card h2 {
+  font-size: 23px;
+  margin: 22px 0 8px;
+}
+
+.daily-card > p {
+  color: rgba(255,255,255,0.7);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.progress-info {
+  margin: 25px 0 10px;
+  font-size: 13px;
+}
+
+.progress-track {
+  height: 7px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--gold);
+  border-radius: inherit;
+  transition: width 0.5s ease;
+}
+
+.daily-tasks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px 12px;
+  margin-top: 25px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  cursor: pointer;
+  color: rgba(255,255,255,0.9);
+}
+
+.task-item input {
+  position: absolute;
+  opacity: 0;
+}
+
+.custom-check {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255,255,255,0.5);
+  border-radius: 6px;
+  transition: 0.2s;
+}
+
+.task-item input:checked + .custom-check {
+  background: var(--gold);
+  border-color: var(--gold);
+  transform: scale(1.08);
+}
+
+.task-item input:checked + .custom-check::after {
+  content: "✓";
+  display: block;
+  text-align: center;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* =====================================
+   الأقسام الرئيسية
+===================================== */
+
+.section-block {
+  margin: 55px 0;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section-heading h2,
+.page-heading h2 {
+  color: var(--green);
+  font-size: 27px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+  margin-top: 22px;
+}
+
+.feature-card {
+  position: relative;
+  min-height: 175px;
+  padding: 22px;
+  text-align: right;
+  border: 1px solid var(--border);
+  border-radius: 21px;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 5px 20px rgba(24,61,50,0.03);
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+  animation: fadeUp 0.6s both;
+}
+
+.feature-card:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--shadow);
+  border-color: var(--gold);
+}
+
+.feature-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  background: rgba(195,166,107,0.15);
+  color: var(--gold);
+  border-radius: 14px;
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+
+.feature-card strong,
+.feature-card small {
+  display: block;
+}
+
+.feature-card strong {
+  color: var(--green);
+  font-size: 17px;
+  margin-bottom: 7px;
+}
+
+.feature-card small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.feature-arrow {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  color: var(--gold);
+  transition: transform 0.3s;
+}
+
+.feature-card:hover .feature-arrow {
+  transform: translateX(-5px);
+}
+
+/* =====================================
+   الاقتباس
+===================================== */
+
+.quote-card {
+  padding: 35px 20px;
+  margin: 45px 0;
+  text-align: center;
+  border: 1px solid rgba(195,166,107,0.35);
+  border-radius: 22px;
+  background: rgba(255,255,255,0.45);
+}
+
+.quote-symbol {
+  color: var(--gold);
+  font-size: 45px;
+}
+
+.quote-card p {
+  color: var(--green);
+  font-family: 'Amiri', serif;
+  font-size: 27px;
+  line-height: 2;
+  margin: 5px 0 10px;
+}
+
+.quote-card small {
+  color: var(--muted);
+}
+
+/* =====================================
+   الصفحات الداخلية
+===================================== */
+
+.content-page {
+  padding: 20px 0 50px;
+  animation: fadeUp 0.45s ease both;
+}
+
+.back-button {
+  border: 0;
+  background: transparent;
+  color: var(--green);
+  margin-bottom: 25px;
+  font-weight: bold;
+  transition: var(--transition);
+}
+
+.back-button:hover {
+  transform: translateX(4px);
+}
+
+.page-heading {
+  margin-bottom: 25px;
+}
+
+.page-heading p {
+  color: var(--muted);
+  margin-top: 10px;
+  line-height: 1.8;
+}
+
+.page-heading h2 {
+  line-height: 1.6;
+}
+
+/* =====================================
+   حقول البحث
+===================================== */
+
+#quranSearch,
+#azkarSearch,
+#duasSearch,
+#favoritesSearch,
+.quran-tools input,
+.quran-tools select,
+#tasbeehTarget,
+.settings-list select {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--text);
+  transition: border-color 0.2s;
+}
+
+#quranSearch:focus,
+#azkarSearch:focus,
+#duasSearch:focus,
+#favoritesSearch:focus,
+.quran-tools input:focus {
+  border-color: var(--gold);
+  outline: none;
+}
+
+#azkarSearch,
+#duasSearch,
+#favoritesSearch {
+  margin-bottom: 20px;
+}
+
+/* =====================================
+   أدوات القرآن
+===================================== */
+
+.quran-tools {
+  display: grid;
+  grid-template-columns: 1fr 180px;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.reader-settings {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 10px;
+}
+
+.reader-settings button,
+.reader-header button,
+.reader-footer button {
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--green);
+  transition: var(--transition);
+}
+
+.reader-settings button:hover,
+.reader-header button:hover,
+.reader-footer button:hover {
+  background: var(--green);
+  color: white;
+}
+
+.last-reading-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+  padding: 18px;
+  border-radius: 17px;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.last-reading-card span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.last-reading-card strong {
+  color: var(--green);
+  font-size: 14px;
+}
+
+.last-reading-card button {
+  padding: 9px 14px;
+  background: var(--green);
+  color: white;
+  border: 0;
+  border-radius: 10px;
+}
+
+/* =====================================
+   قائمة السور
+===================================== */
+
+.surah-list,
+.category-list,
+.items-list,
+.prayer-list {
+  display: grid;
+  gap: 12px;
+}
+
+.surah-item,
+.category-button,
+.content-item,
+.prayer-item {
+  width: 100%;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  background: var(--card);
+  color: var(--text);
+  text-align: right;
+  transition: var(--transition);
+  animation: fadeUp 0.4s both;
+}
+
+.surah-item:hover,
+.category-button:hover,
+.content-item:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+  box-shadow: var(--shadow);
+}
+
+.surah-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.surah-item strong {
+  color: var(--green);
+}
+
+.surah-item small {
+  color: var(--muted);
+}
+
+.surah-item.active {
+  border-color: var(--gold);
+  background: rgba(195,166,107,0.1);
+}
+
+/* =====================================
+   قارئ القرآن
+===================================== */
+
+.quran-reader {
+  margin-top: 25px;
+  padding: 25px;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  animation: fadeUp 0.5s ease both;
+}
+
+.reader-header,
+.reader-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.quran-reader h3 {
+  color: var(--green);
+  text-align: center;
+  font-size: 26px;
+  margin: 25px 0;
+}
+
+.basmala {
+  text-align: center;
+  color: var(--gold);
+  font-family: 'Amiri', serif;
+  font-size: 27px;
+  line-height: 2;
+  margin: 20px 0;
+}
+
+.ayah-list {
+  line-height: 2.8;
+  font-family: 'Amiri', serif;
+  font-size: 25px;
+  text-align: justify;
+  color: var(--text);
+  padding: 15px 0;
+}
+
+.ayah {
+  display: inline;
+}
+
+.ayah-number {
+  color: var(--gold);
+  font-family: 'Cairo', sans-serif;
+  font-size: 15px;
+  padding: 0 5px;
+}
+
+.ayah-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.ayah-actions button {
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--green);
+  font-size: 12px;
+}
+
+.reader-footer {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+/* =====================================
+   الأذكار والأدعية
+===================================== */
+
+.category-button {
+  color: var(--green);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.category-button.active {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+
+.content-item p {
+  font-family: 'Amiri', serif;
+  font-size: 23px;
+  line-height: 2.2;
+  color: var(--green);
+}
+
+.content-item small {
+  display: block;
+  color: var(--muted);
+  margin-top: 12px;
+  line-height: 1.8;
+  font-size: 12px;
+}
+
+.item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.small-action {
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--green);
+  font-size: 12px;
+  transition: var(--transition);
+}
+
+.small-action:hover {
+  background: var(--green);
+  color: white;
+}
+
+.item-repeat {
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+}
+
+.repeat-button {
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--green);
+  color: white;
+}
+
+.repeat-count {
+  color: var(--gold);
+  font-weight: bold;
+}
+
+/* =====================================
+   المسبحة الإلكترونية
+===================================== */
+
+.tasbeeh-card {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 30px 20px;
+  text-align: center;
+  border-radius: 25px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.tasbeeh-label {
+  color: var(--muted);
+}
+
+.tasbeeh-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.zekr-option {
+  padding: 9px 13px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--green);
+  font-size: 12px;
+  transition: 0.2s;
+}
+
+.zekr-option.active,
+.zekr-option:hover {
+  background: var(--green);
+  color: white;
+}
+
+.selected-zekr {
+  color: var(--green);
+  font-family: 'Amiri', serif;
+  font-size: 28px;
+  margin: 25px 0 10px;
+}
+
+.counter {
+  color: var(--gold);
+  font-size: 65px;
+  font-weight: bold;
+  margin: 15px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+#tasbeehTarget {
+  max-width: 130px;
+  margin: 10px auto;
+  display: block;
+  text-align: center;
+}
+
+.tasbeeh-card .progress-track {
+  margin: 15px 0;
+  background: var(--border);
+}
+
+.tasbeeh-card .progress-fill {
+  background: var(--gold);
+}
+
+.tasbeeh-button {
+  display: block;
+  width: min(250px, 100%);
+  margin: 20px auto 12px;
+  padding: 18px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--green);
+  color: white;
+  box-shadow: 0 8px 20px rgba(24,61,50,0.2);
+  transition: transform 0.2s, background 0.2s;
+}
+
+.tasbeeh-button:active {
+  transform: scale(0.94);
+}
+
+.tasbeeh-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.tasbeeh-actions button {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--green);
+  font-size: 12px;
+}
+
+.tasbeeh-actions button:hover {
+  background: var(--green);
+  color: white;
+}
+
+#tasbeehMessage {
+  margin-top: 15px;
+  color: var(--gold);
+  font-size: 13px;
+}
+
+.counter-pop {
+  animation: counterPop 0.25s ease;
+}
+
+#tasbeehHistory {
+  display: grid;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px;
+  border-radius: 13px;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+/* =====================================
+   مواقيت الصلاة
+===================================== */
+
+.location-box {
+  padding: 22px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  margin-bottom: 20px;
+}
+
+.location-box label {
+  display: block;
+  color: var(--green);
+  margin: 12px 0 8px;
+}
+
+.location-box input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--page);
+  color: var(--text);
+}
+
+.location-box button {
+  margin-top: 12px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--green);
+  color: white;
+  transition: var(--transition);
+}
+
+.location-box button:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+.location-box p {
+  color: var(--muted);
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.prayer-date {
+  color: var(--gold);
+  margin: 20px 0;
+  font-weight: bold;
+}
+
+.prayer-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.prayer-item strong {
+  color: var(--green);
+}
+
+.prayer-item.active {
+  background: rgba(195,166,107,0.12);
+  border-color: var(--gold);
+}
+
+.next-prayer-card {
+  margin-top: 20px;
+  padding: 25px;
+  border-radius: 20px;
+  background: linear-gradient(125deg, #183D32, #294E40);
+  color: white;
+  display: grid;
+  gap: 10px;
+  text-align: center;
+}
+
+.next-prayer-card span {
+  color: var(--gold);
+}
+
+.next-prayer-card strong {
+  font-size: 24px;
+}
+
+.small-note {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  margin-top: 15px;
+}
+
+/* =====================================
+   الإحصائيات والإنجازات
+===================================== */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 25px 0 35px;
+}
+
+.stat-card {
+  display: grid;
+  gap: 10px;
+  padding: 22px 12px;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--card);
+}
+
+.stat-card strong {
+  font-size: 28px;
+  color: var(--gold);
+}
+
+.stat-card span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#dailyHistory {
+  display: grid;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+/* =====================================
+   الإعدادات
+===================================== */
+
+.settings-list {
+  display: grid;
+  gap: 12px;
+}
+
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  color: var(--text);
+}
+
+.setting-row span {
+  font-size: 14px;
+}
+
+.setting-row input[type="checkbox"] {
+  accent-color: var(--green);
+  width: 18px;
+  height: 18px;
+}
+
+.setting-row select {
+  width: auto;
+  max-width: 140px;
+}
+
+.settings-list > button {
+  padding: 14px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--green);
+  color: white;
+  transition: var(--transition);
+}
+
+.settings-list > button:hover {
+  opacity: 0.85;
+}
+
+/* =====================================
+   شريط التنقل السفلي
+===================================== */
+
+.bottom-nav {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(540px, 94%);
+  display: flex;
+  justify-content: space-around;
+  gap: 4px;
+  padding: 12px 8px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: 0 8px 35px rgba(0,0,0,0.12);
+  z-index: 100;
+  backdrop-filter: blur(15px);
+}
+
+.nav-item {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  min-width: 55px;
+  transition: var(--transition);
+}
+
+.nav-item span {
+  font-size: 22px;
+}
+
+.nav-item small {
+  font-size: 10px;
+}
+
+.nav-item.active {
+  color: var(--green);
+}
+
+.nav-item.active span {
+  transform: translateY(-3px);
+  color: var(--gold);
+}
+
+/* =====================================
+   الإشعارات الصغيرة
+===================================== */
+
+.toast {
+  position: fixed;
+  bottom: 105px;
+  left: 50%;
+  transform: translate(-50%, 20px);
+  background: var(--green);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 13px;
+  font-size: 13px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 200;
+  transition: 0.3s;
+  box-shadow: var(--shadow);
+  text-align: center;
+  width: max-content;
+  max-width: 90%;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* =====================================
+   الوضع الليلي
+===================================== */
+
+body.dark {
+  --green: #D5C7A3;
+  --green-light: #AAB69F;
+  --cream: #26342F;
+  --white: #26342F;
+  --text: #F4F0E5;
+  --muted: #B4B8AE;
+  --card: #30423A;
+  --page: #1C2924;
+  --border: rgba(255,255,255,0.10);
+  --shadow: 0 12px 35px rgba(0,0,0,0.18);
+}
+
+body.dark .daily-card,
+body.dark .next-prayer-card {
+  background: linear-gradient(125deg, #142D25, #203B30);
+}
+
+body.dark .quote-card {
+  background: rgba(255,255,255,0.03);
+}
+
+body.dark .brand {
+  color: var(--green);
+}
+
+body.dark .location-box input {
+  background: #26382F;
+  color: white;
+}
+
+body.dark .tasbeeh-card .progress-track {
+  background: rgba(255,255,255,0.12);
+}
+
+body.dark .quote-card p {
+  color: var(--green);
+}
+
+/* =====================================
+   الرسائل وحالات التحميل
+===================================== */
+
+.loading-message,
+.empty-message,
+.error-message {
+  padding: 25px;
+  border-radius: 15px;
+  background: var(--card);
+  text-align: center;
+  color: var(--muted);
+  line-height: 2;
+}
+
+.error-message {
+  color: #B65D4B;
+}
+
+.empty-message {
+  border: 1px dashed var(--border);
+}
+
+.small-action:focus-visible,
+.feature-card:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* =====================================
+   الحركات
+===================================== */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-12px) rotate(3deg);
+  }
+}
+
+@keyframes counterPop {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.12);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* =====================================
+   الموبايل
+===================================== */
+
+@media (max-width: 700px) {
+  .topbar {
+    padding: 17px 0;
+  }
+
+  .welcome-section {
+    min-height: auto;
+    padding: 35px 0;
+  }
+
+  .welcome-decoration {
+    width: 105px;
+    height: 105px;
+  }
+
+  .decoration-circle {
+    width: 78px;
+    height: 78px;
+    font-size: 42px;
+  }
+
+  .daily-card {
+    padding: 22px 18px;
+  }
+
+  .daily-card h2 {
+    font-size: 19px;
+  }
+
+  .daily-tasks {
+    grid-template-columns: 1fr;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 11px;
+  }
+
+  .feature-card {
+    min-height: 160px;
+    padding: 16px;
+  }
+
+  .feature-card strong {
+    font-size: 15px;
+  }
+
+  .feature-card small {
+    font-size: 11px;
+  }
+
+  .quote-card p {
+    font-size: 22px;
+  }
+
+  .quran-reader {
+    padding: 18px 13px;
+  }
+
+  .ayah-list {
+    font-size: 22px;
+    line-height: 2.7;
+  }
+
+  .quran-tools {
+    grid-template-columns: 1fr;
+  }
+
+  .reader-settings {
+    flex-wrap: wrap;
+  }
+
+  .stats-grid {
+    gap: 8px;
+  }
+
+  .stat-card {
+    padding: 17px 8px;
+  }
+
+  .stat-card strong {
+    font-size: 23px;
+  }
+
+  .stat-card span {
+    font-size: 10px;
+  }
+
+  .last-reading-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .last-reading-card button {
+    width: 100%;
+  }
+
+  .bottom-nav {
+    bottom: 9px;
+    width: 96%;
+    padding: 10px 4px;
+  }
+
+  .nav-item {
+    min-width: 45px;
+  }
+
+  .nav-item span {
+    font-size: 20px;
+  }
+
+  .nav-item small {
+    font-size: 9px;
+  }
+}
+
+/* =====================================
+   الشاشات الصغيرة جدًا
+===================================== */
+
+@media (max-width: 380px) {
+  .welcome-decoration {
+    display: none;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .feature-card {
+    min-height: 150px;
+  }
+
+  .welcome-text h1 {
+    font-size: 32px;
+  }
+
+  .counter {
+    font-size: 52px;
+  }
+
+  .reader-header button,
+  .reader-footer button {
+    flex: 1;
+  }
+}
+
+/* =====================================
+   تقليل الحركة
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =====================================
+   WIRD - DARK MODE
+   الوضع الليلي الكامل
+===================================== */
+
+body.dark-mode {
+  --green: #B7CCBE;
+  --green-light: #9EB5A5;
+  --cream: #17241E;
+  --gold: #D6B878;
+  --white: #24352D;
+  --text: #EDF2EE;
+  --muted: #B0BDB4;
+  --card: #24352D;
+  --page: #121D17;
+  --border: rgba(220, 235, 225, 0.13);
+  --shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+
+  color-scheme: dark;
+  background: var(--page);
+  color: var(--text);
+}
+
+/* الخلفية العامة */
+body.dark-mode,
+body.dark-mode .content-page,
+body.dark-mode .home-content {
+  background-color: var(--page);
+  color: var(--text);
+}
+
+/* الشريط العلوي */
+body.dark-mode .brand {
+  color: var(--green);
+}
+
+body.dark-mode .brand-mark {
+  background: #315744;
+  color: var(--gold);
+}
+
+/* العناوين والنصوص */
+body.dark-mode .welcome-text h1,
+body.dark-mode .section-heading h2,
+body.dark-mode .page-heading h2,
+body.dark-mode .back-button,
+body.dark-mode .feature-card strong,
+body.dark-mode .quote-card p,
+body.dark-mode .surah-item strong,
+body.dark-mode .quran-reader h3,
+body.dark-mode .content-item p,
+body.dark-mode .selected-zekr,
+body.dark-mode .location-box label,
+body.dark-mode .prayer-item strong {
+  color: var(--green);
+}
+
+/* جميع الكروت */
+body.dark-mode .feature-card,
+body.dark-mode .quote-card,
+body.dark-mode .last-reading-card,
+body.dark-mode .surah-item,
+body.dark-mode .category-button,
+body.dark-mode .content-item,
+body.dark-mode .quran-reader,
+body.dark-mode .tasbeeh-card,
+body.dark-mode .location-box,
+body.dark-mode .prayer-item,
+body.dark-mode .stat-card,
+body.dark-mode .setting-row,
+body.dark-mode .history-item,
+body.dark-mode .last-reading-card {
+  background: var(--card);
+  color: var(--text);
+  border-color: var(--border);
+  box-shadow: var(--shadow);
+}
+
+/* كروت الصفحة الرئيسية */
+body.dark-mode .feature-card:hover,
+body.dark-mode .surah-item:hover,
+body.dark-mode .content-item:hover {
+  border-color: var(--gold);
+}
+
+/* الاقتباس */
+body.dark-mode .quote-card {
+  background: #1D2C24;
+}
+
+/* أيقونات الكروت */
+body.dark-mode .feature-icon {
+  background: rgba(214, 184, 120, 0.13);
+  color: var(--gold);
+}
+
+/* القرآن */
+body.dark-mode .ayah-list {
+  color: var(--text);
+}
+
+body.dark-mode .ayah-actions button,
+body.dark-mode .reader-settings button,
+body.dark-mode .reader-header button,
+body.dark-mode .reader-footer button {
+  background: #30483A;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+body.dark-mode .ayah-actions button:hover,
+body.dark-mode .reader-settings button:hover,
+body.dark-mode .reader-header button:hover,
+body.dark-mode .reader-footer button:hover {
+  background: #42634F;
+  color: white;
+}
+
+/* الأذكار والأدعية */
+body.dark-mode .category-button {
+  color: var(--green);
+}
+
+body.dark-mode .category-button.active,
+body.dark-mode .zekr-option.active {
+  background: #42634F;
+  color: white;
+  border-color: var(--gold);
+}
+
+body.dark-mode .small-action,
+body.dark-mode .tasbeeh-actions button,
+body.dark-mode .zekr-option {
+  background: #30483A;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+/* أزرار التكرار والمسبحة */
+body.dark-mode .repeat-button,
+body.dark-mode .tasbeeh-button,
+body.dark-mode .location-box button,
+body.dark-mode .settings-list > button,
+body.dark-mode .last-reading-card button {
+  background: #42634F;
+  color: white;
+}
+
+/* حقول الإدخال والبحث */
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea,
+body.dark-mode #quranSearch,
+body.dark-mode #azkarSearch,
+body.dark-mode #duasSearch,
+body.dark-mode #favoritesSearch,
+body.dark-mode .quran-tools input,
+body.dark-mode .quran-tools select,
+body.dark-mode #tasbeehTarget,
+body.dark-mode .settings-list select,
+body.dark-mode .location-box input {
+  background: #1B2A22;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+  color: #9BA99F;
+}
+
+/* شريط التنقل السفلي */
+body.dark-mode .bottom-nav {
+  background: #24352D;
+  border-color: var(--border);
+  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode .nav-item {
+  color: #AAB8AF;
+}
+
+body.dark-mode .nav-item.active {
+  color: var(--gold);
+}
+
+/* أزرار عامة */
+body.dark-mode .icon-button {
+  background: var(--card);
+  color: var(--gold);
+  border-color: var(--border);
+}
+
+body.dark-mode .icon-button:hover {
+  background: #42634F;
+  color: white;
+}
+
+/* ألوان العناصر النشطة */
+body.dark-mode .surah-item.active,
+body.dark-mode .prayer-item.active {
+  background: #30483A;
+  border-color: var(--gold);
+}
+
+/* كارت الصلاة الداكن يظل متناسقًا */
+body.dark-mode .daily-card,
+body.dark-mode .next-prayer-card {
+  background: linear-gradient(125deg, #203D30, #315744);
+  color: #F4F0E5;
+}
+
+/* رسائل الموقع */
+body.dark-mode .toast {
+  background: #30483A;
+  color: white;
+  border: 1px solid var(--border);
+}
+
+/* تحسين ظهور النصوص */
+body.dark-mode .feature-card small,
+body.dark-mode .page-heading p,
+body.dark-mode .content-item small,
+body.dark-mode .small-note,
+body.dark-mode .tasbeeh-label,
+body.dark-mode .location-box p,
+body.dark-mode .stat-card span {
+  color: var(--muted);
+}
+
+/* عنوان الترحيب */
+body.dark-mode .welcome-text h1 {
+    color: #F5F3EA;
+}
+
+body.dark-mode .welcome-text h1 span {
+    color: #D6B878;
+}
+
+/* وصف الترحيب */
+body.dark-mode .welcome-text p {
+    color: #F0F0E9;
+}
+
+/* WIRD - Charcoal Sage */
+
+body.dark-mode .daily-card {
+    background: linear-gradient(
+        135deg,
+        #24352D 0%,
+        #24352D 50%,
+        #24352D 100%
+    ) !important;
+
+    border: 1px solid rgba(195, 166, 107, 0.22);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .daily-card h2,
+body.dark-mode .daily-card > p,
+body.dark-mode .daily-card .task-item,
+body.dark-mode .daily-card .progress-info {
+    color: #F5F0E5;
+}
+
+body.dark-mode .daily-card-heading {
+    color: #D6B878;
+}
+
+body.dark-mode .daily-card .progress-track {
+    background: rgba(255, 255, 255, 0.13);
+}
+
+body.dark-mode .daily-card .progress-fill {
+    background: #C3A66B;
+}
+
+.ayah-passage {
+  direction: rtl;
+  text-align: justify;
+  line-height: 2.5;
+  font-family: "Amiri", "Traditional Arabic", serif;
+  margin: 20px 0;
+}
+
+.ayah-passage .ayah {
+  display: inline;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  border-radius: 5px;
+}
+
+.ayah-passage .ayah:hover {
+  background: rgba(195, 166, 107, 0.15);
+}
+
+.basmala {
+  text-align: center;
+  direction: rtl;
+  margin: 20px 0;
+  font-size: 1.3em;
+  line-height: 2;
+}
+
+.ayah-number {
+  color: #C3A66B;
+  font-weight: bold;
+  display: inline-block;
+  margin: 0 4px;
+}
+
+#azkarItems,
+#duasItems {
+  scroll-margin-top: 90px;
+}
+
+.install-btn {
+  background: #145c3a;
+  color: white;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 15px auto;
+  display: block;
+}
+
+.install-btn[hidden] {
+  display: none;
+}

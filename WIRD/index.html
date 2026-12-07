@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#183D32">
+  <meta name="google-site-verification" content="wgTnarbLZFdltWPFlRqgUFkypHEm976HQQZNF4HPoeE"/>
+  <meta name="description" content="تطبيق وِرد: اقرأ القرآن الكريم، أذكار الصباح والمساء، أدعية من القرآن والسنة، مسبحة إلكترونية، ومواقيت الصلاة حسب مدينتك.">
+
+  <title>وِرد | القرآن الكريم والأذكار والأدعية ومواقيت الصلاة</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/jpeg" href="./images/WIRD.jpeg">
+  <link rel="stylesheet" href="css/style.css">
+
+  <link rel="preconnect" href="https://api.alquran.cloud">
+  <link rel="preconnect" href="https://api.aladhan.com">
+</head>
+<body>
+  <div class="page-glow"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" data-home aria-label="الرئيسية">
+      <span class="brand-mark">و</span>
+      <span>
+        <strong>وِرد</strong>
+        <small>WIRD</small>
+      </span>
+    </a>
+
+    <div class="topbar-actions">
+      <button class="icon-button" id="themeToggle" aria-label="تغيير المظهر">
+        <span id="themeIcon">☾</span>
+      </button>
+
+      <button class="icon-button" id="installButton" hidden>
+        <span>↓</span>
+      </button>
+
+      <button class="icon-button" id="menuButton" aria-label="القائمة">
+        ☰
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- الرئيسية -->
+    <section class="home-content" id="homeContent">
+
+      <section class="welcome-section">
+        <div class="welcome-text">
+          <span class="eyebrow">بداية هادئة ليوم أجمل</span>
+          <h1>خلّي لقلبك <span>وِردًا</span></h1>
+          <p>رفيقك اليومي للقرآن والذكر، خطوة صغيرة كل يوم تصنع أثرًا جميلًا.</p>
+        </div>
+
+        <div class="welcome-decoration" aria-hidden="true">
+          <div class="decoration-circle">۞</div>
+        </div>
+      </section>
+
+      <section class="daily-card">
+        <div class="daily-card-heading">
+          <span>وِرد اليوم</span>
+          <span class="daily-date" id="todayDate"></span>
+        </div>
+
+        <h2>كل يوم فرصة جديدة للقرب من الله</h2>
+        <p>ابدأ بما تستطيع، وداوم على القليل.</p>
+
+        <div class="progress-info">
+          <span>إنجازك اليوم</span>
+          <strong id="dailyProgressText">0 من 5</strong>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="dailyProgress"></div>
+        </div>
+
+        <div class="daily-tasks">
+          <label class="task-item">
+            <input type="checkbox" class="daily-task">
+            <span class="custom-check"></span>
+            <span>قراءة القرآن</span>
+          </label>
+
+          <label class="task-item">
+            <input type="checkbox" class="daily-task">
+            <span class="custom-check"></span>
+            <span>أذكار الصباح</span>
+          </label>
+
+          <label class="task-item">
+            <input type="checkbox" class="daily-task">
+            <span class="custom-check"></span>
+            <span>أذكار المساء</span>
+          </label>
+
+          <label class="task-item">
+            <input type="checkbox" class="daily-task">
+            <span class="custom-check"></span>
+            <span>ورد التسبيح</span>
+          </label>
+
+          <label class="task-item">
+            <input type="checkbox" class="daily-task">
+            <span class="custom-check"></span>
+            <span>الدعاء والاستغفار</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">اختار وِردك</span>
+            <h2>أقسام وِرد</h2>
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <button class="feature-card" data-page="quran">
+            <span class="feature-icon">۞</span>
+            <strong>القرآن الكريم</strong>
+            <small>المصحف كاملًا وتدبر الآيات</small>
+            <span class="feature-arrow">←</span>
+          </button>
+
+          <button class="feature-card" data-page="azkar">
+            <span class="feature-icon">✧</span>
+            <strong>أذكار المسلم</strong>
+            <small>أذكار اليوم والليلة والمناسبات</small>
+            <span class="feature-arrow">←</span>
+          </button>
+
+          <button class="feature-card" data-page="duas">
+            <span class="feature-icon">♡</span>
+            <strong>الأدعية</strong>
+            <small>أدعية القرآن والسنة</small>
+            <span class="feature-arrow">←</span>
+          </button>
+
+          <button class="feature-card" data-page="tasbeeh">
+            <span class="feature-icon">◉</span>
+            <strong>المسبحة</strong>
+            <small>عداد وأهداف وسجل التسبيح</small>
+            <span class="feature-arrow">←</span>
+          </button>
+
+          <button class="feature-card" data-page="prayer">
+            <span class="feature-icon">☼</span>
+            <strong>مواقيت الصلاة</strong>
+            <small>مواقيت حسب مدينتك</small>
+            <span class="feature-arrow">←</span>
+          </button>
+
+          <button class="feature-card" data-page="favorites">
+            <span class="feature-icon">☆</span>
+            <strong>المفضلة</strong>
+            <small>كل ما قمت بحفظه</small>
+            <span class="feature-arrow">←</span>
+          </button>
+
+          <button class="feature-card" data-page="progress">
+            <span class="feature-icon">▤</span>
+            <strong>إنجازاتي</strong>
+            <small>تابع إنجازك اليومي</small>
+            <span class="feature-arrow">←</span>
+          </button>
+
+          <button class="feature-card" data-page="settings">
+            <span class="feature-icon">⚙</span>
+            <strong>الإعدادات</strong>
+            <small>خصص تجربتك في وِرد</small>
+            <span class="feature-arrow">←</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="quote-card">
+        <span class="quote-symbol">“</span>
+        <p>وَاذْكُر رَّبَّكَ إِذَا نَسِيتَ</p>
+        <small>سورة الكهف - الآية 24</small>
+      </section>
+
+    </section>
+
+    <!-- القرآن الكريم -->
+    <section class="content-page hidden" id="quranPage">
+      <button class="back-button" data-back>← الرئيسية</button>
+
+      <div class="page-heading">
+        <span class="eyebrow">كلام الله</span>
+        <h2>القرآن الكريم</h2>
+        <p>المصحف الشريف كاملًا - 114 سورة</p>
+      </div>
+
+      <div class="quran-tools">
+        <input id="quranSearch" type="search" placeholder="ابحث عن سورة...">
+
+        <select id="quranView">
+          <option value="surah">ترتيب السور</option>
+          <option value="juz">الأجزاء</option>
+        </select>
+
+        <div class="reader-settings">
+          <button id="decreaseFont">A-</button>
+          <button id="increaseFont">A+</button>
+          <button id="resetFont">إعادة الخط</button>
+        </div>
+      </div>
+
+      <div class="last-reading-card">
+        <span>آخر موضع قراءة</span>
+        <strong id="lastReadingText">لم تبدأ القراءة بعد</strong>
+        <button id="continueReading">متابعة القراءة</button>
+      </div>
+
+      <div class="surah-list" id="surahList">
+        <p>جاري تحميل القرآن الكريم...</p>
+      </div>
+
+      <div class="quran-reader hidden" id="quranReader">
+        <div class="reader-header">
+          <button id="closeReader">إغلاق</button>
+          <button id="saveReading">☆ حفظ موضع القراءة</button>
+        </div>
+
+        <h3 id="surahTitle"></h3>
+
+        <div class="basmala hidden" id="quranBasmala">
+          بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+        </div>
+
+        <div class="ayah-list" id="ayahList"></div>
+
+        <div class="reader-footer">
+          <button id="previousSurah">السورة السابقة</button>
+          <button id="nextSurah">السورة التالية</button>
+        </div>
+      </div>
+
+      <div class="quran-search-results" id="quranSearchResults"></div>
+    </section>
+
+    <!-- الأذكار -->
+    <section class="content-page hidden" id="azkarPage">
+      <button class="back-button" data-back>← الرئيسية</button>
+
+      <div class="page-heading">
+        <span class="eyebrow">حصن المسلم</span>
+        <h2>أذكار المسلم</h2>
+        <p>الأذكار مرتبة حسب أبوابها ومناسباتها</p>
+      </div>
+
+      <input id="azkarSearch" type="search" placeholder="ابحث في الأذكار...">
+
+      <div class="category-list" id="azkarCategories">
+        <p>جاري تحميل الأذكار...</p>
+      </div>
+
+      <div class="items-list" id="azkarItems"></div>
+    </section>
+
+    <!-- الأدعية -->
+    <section class="content-page hidden" id="duasPage">
+      <button class="back-button" data-back>← الرئيسية</button>
+
+      <div class="page-heading">
+        <span class="eyebrow">دعاء من القرآن والسنة</span>
+        <h2>الأدعية</h2>
+        <p>مجموعة أدعية مصنفة مع مصادرها</p>
+      </div>
+
+      <input id="duasSearch" type="search" placeholder="ابحث عن دعاء...">
+
+      <div class="category-list" id="duasCategories"></div>
+      <div class="items-list" id="duasItems"></div>
+    </section>
+
+    <!-- المسبحة -->
+    <section class="content-page hidden" id="tasbeehPage">
+      <button class="back-button" data-back>← الرئيسية</button>
+
+      <div class="page-heading">
+        <span class="eyebrow">طمأنينة القلب</span>
+        <h2>المسبحة الإلكترونية</h2>
+      </div>
+
+      <div class="tasbeeh-card">
+        <p class="tasbeeh-label">الذكر الحالي</p>
+
+        <div class="tasbeeh-options" id="tasbeehOptions">
+          <button class="zekr-option active" data-zekr="سُبْحَانَ اللَّهِ">سبحان الله</button>
+          <button class="zekr-option" data-zekr="الْحَمْدُ لِلَّهِ">الحمد لله</button>
+          <button class="zekr-option" data-zekr="اللَّهُ أَكْبَرُ">الله أكبر</button>
+          <button class="zekr-option" data-zekr="لَا إِلَهَ إِلَّا اللَّهُ">لا إله إلا الله</button>
+          <button class="zekr-option" data-zekr="أستغفر الله العظيم وأتوب إليه">أستغفر الله العظيم وأتوب إليه</button>
+          <button class="zekr-option" data-zekr="اللهم صل وسلم وبارك على سيدنا محمد">اللهم صل وسلم وبارك على سيدنا محمد</button>
+        </div>
+
+        <p class="selected-zekr" id="selectedZekr">سُبْحَانَ اللَّهِ</p>
+
+        <div class="counter" id="tasbeehCounter">0</div>
+
+        <label for="tasbeehTarget">الهدف</label>
+        <input id="tasbeehTarget" type="number" min="1" value="100">
+
+        <div class="progress-track">
+          <div class="progress-fill" id="tasbeehProgress"></div>
+        </div>
+
+        <button class="tasbeeh-button" id="tasbeehButton">
+          اضغط للتسبيح
+        </button>
+
+        <div class="tasbeeh-actions">
+          <button id="undoTasbeeh">تراجع</button>
+          <button id="resetTasbeeh">إعادة العداد</button>
+          <button id="saveTasbeeh">حفظ الجلسة</button>
+        </div>
+
+        <p id="tasbeehMessage"></p>
+      </div>
+
+      <div class="section-block">
+        <h3>سجل التسبيح</h3>
+        <div id="tasbeehHistory"></div>
+      </div>
+    </section>
+
+    <!-- مواقيت الصلاة -->
+    <section class="content-page hidden" id="prayerPage">
+      <button class="back-button" data-back>← الرئيسية</button>
+
+      <div class="page-heading">
+        <span class="eyebrow">صلاتك نور يومك</span>
+        <h2>مواقيت الصلاة</h2>
+        <p>تابع مواقيت الصلاة حسب مدينتك</p>
+      </div>
+
+      <div class="location-box">
+        <label for="prayerCity">المدينة</label>
+        <input id="prayerCity" type="text" placeholder="مثال: Cairo">
+
+        <label for="prayerCountry">الدولة</label>
+        <input id="prayerCountry" type="text" value="Egypt">
+
+        <button id="getPrayerTimes">حفظ المدينة وعرض المواقيت</button>
+        <button id="useMyLocation">تحديد موقعي</button>
+
+        <p id="prayerMessage">حدد مدينتك لعرض المواقيت.</p>
+      </div>
+
+      <div class="prayer-date" id="prayerDate"></div>
+      <div class="prayer-list" id="prayerTimes"></div>
+
+      <div class="next-prayer-card">
+        <span>الصلاة القادمة</span>
+        <strong id="nextPrayerName">--</strong>
+        <strong id="nextPrayerTime">--:--</strong>
+      </div>
+
+      <p class="small-note">
+        قد تختلف المواقيت قليلًا حسب طريقة الحساب والجهة المحلية المعتمدة.
+      </p>
+    </section>
+
+    <!-- المفضلة -->
+    <section class="content-page hidden" id="favoritesPage">
+      <button class="back-button" data-back>← الرئيسية</button>
+
+      <div class="page-heading">
+        <span class="eyebrow">أشياؤك المحفوظة</span>
+        <h2>المفضلة</h2>
+      </div>
+
+      <input id="favoritesSearch" type="search" placeholder="ابحث في المفضلة...">
+      <div class="items-list" id="favoritesItems"></div>
+    </section>
+
+    <!-- الإنجازات -->
+    <section class="content-page hidden" id="progressPage">
+      <button class="back-button" data-back>← الرئيسية</button>
+
+      <div class="page-heading">
+        <span class="eyebrow">خطواتك الجميلة</span>
+        <h2>إنجازاتي</h2>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <strong id="completedDays">0</strong>
+          <span>أيام مكتملة</span>
+        </div>
+
+        <div class="stat-card">
+          <strong id="totalTasbeeh">0</strong>
+          <span>إجمالي التسبيحات</span>
+        </div>
+
+        <div class="stat-card">
+          <strong id="completedTasks">0</strong>
+          <span>مهام اليوم</span>
+        </div>
+      </div>
+
+      <h3>سجل الورد اليومي</h3>
+      <div id="dailyHistory"></div>
+    </section>
+
+    <!-- الإعدادات -->
+    <section class="content-page hidden" id="settingsPage">
+      <button class="back-button" data-back>← الرئيسية</button>
+
+      <div class="page-heading">
+        <span class="eyebrow">تجربتك الخاصة</span>
+        <h2>الإعدادات</h2>
+      </div>
+
+      <div class="settings-list">
+        <label class="setting-row">
+          <span>الوضع الليلي</span>
+          <input type="checkbox" id="darkModeSetting">
+        </label>
+
+        <label class="setting-row">
+          <span>حجم خط القرآن</span>
+          <select id="fontSizeSetting">
+            <option value="18">صغير</option>
+            <option value="22" selected>متوسط</option>
+            <option value="26">كبير</option>
+            <option value="30">كبير جدًا</option>
+          </select>
+        </label>
+
+        <label class="setting-row">
+          <span>الاهتزاز في المسبحة</span>
+          <input type="checkbox" id="vibrationSetting">
+        </label>
+
+        <label class="setting-row">
+          <span>صوت عند إكمال الهدف</span>
+          <input type="checkbox" id="soundSetting">
+        </label>
+
+        <button id="enableNotifications">تفعيل إشعارات الصلاة</button>
+        <button id="clearCacheButton">إدارة البيانات المحفوظة</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- شريط التنقل -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-home>
+      <span>⌂</span>
+      <small>الرئيسية</small>
+    </button>
+
+    <button class="nav-item" data-page="quran">
+      <span>۞</span>
+      <small>القرآن</small>
+    </button>
+
+    <button class="nav-item" data-page="azkar">
+      <span>✧</span>
+      <small>الأذكار</small>
+    </button>
+
+    <button class="nav-item" data-page="tasbeeh">
+      <span>◉</span>
+      <small>المسبحة</small>
+    </button>
+
+    <button class="nav-item" data-page="prayer">
+      <span>☼</span>
+      <small>الصلاة</small>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <button
+  id="installAppBtn"
+  style="display:block; background:#145c3a; color:white; padding:15px; border:0; border-radius:10px; margin:20px auto;">
+  📲 تثبيت تطبيق WIRD</button>
+  <script src="js/script.js"></script>
+</body>
+</html>
